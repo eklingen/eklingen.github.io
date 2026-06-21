@@ -1,0 +1,29 @@
+---
+// Self-hosted Monaspace (Fontsource). Xenon = headings, Neon = body.
+import '@fontsource/monaspace-neon/400.css'
+import '@fontsource/monaspace-neon/700.css'
+import '@fontsource/monaspace-xenon/400.css'
+import '@fontsource/monaspace-xenon/700.css'
+import '../styles/global.css'
+
+const { title, description } = Astro.props as {
+  title: string
+  description: string
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas id="gl-canvas" aria-hidden="true"></canvas>
+    <slot />
+  </body>
+</html>

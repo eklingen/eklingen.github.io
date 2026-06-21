@@ -1,0 +1,46 @@
+{
+  "name": "elco-klingen",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:ts": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . && stylelint \"src/**/*.css\"",
+    "lint:fix": "eslint . --fix && stylelint \"src/**/*.css\" --fix",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@fontsource/monaspace-neon": "5.2.5",
+    "@fontsource/monaspace-xenon": "5.2.5",
+    "astro": "6.4.8",
+    "lenis": "1.3.23",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.9",
+    "@eslint/js": "10.0.1",
+    "@types/three": "0.184.1",
+    "eslint": "10.5.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-astro": "1.7.0",
+    "globals": "17.6.0",
+    "playwright": "1.61.0",
+    "prettier": "3.8.4",
+    "prettier-plugin-astro": "0.14.1",
+    "stylelint": "17.13.0",
+    "stylelint-config-standard": "40.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.1",
+    "typescript-7": "npm:typescript@7.0.1-rc",
+    "typescript-eslint": "8.61.1",
+    "vitest": "4.1.9"
+  }
+}

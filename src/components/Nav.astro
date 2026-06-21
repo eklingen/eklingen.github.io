@@ -1,0 +1,25 @@
+---
+interface Item {
+  id: string
+  nav: string
+}
+const { items } = Astro.props as { items: Item[] }
+---
+
+<header class="site-header">
+  <a class="logo" href="#top" data-gl>Elco Klingen</a>
+
+  <nav aria-label="Primary">
+    <ul class="nav-list">
+      {
+        items.map((item) => (
+          <li>
+            <a href={`#${item.id}`} data-gl>
+              {item.nav}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

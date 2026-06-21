@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Section from '../components/Section.astro'
+
+const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order)
+
+const rendered = await Promise.all(
+  sections.map(async (entry) => ({
+    data: entry.data,
+    Content: (await render(entry)).Content,
+  })),
+)
+
+const navItems = sections.map((s) => ({ id: s.data.id, nav: s.data.nav }))
+---
+
+<Base title="Elco Klingen — Designer & Developer" description="Elco Klingen designs and builds calm, fast, accessible things for the web.">
+  <span id="top"></span>
+  <Nav items={navItems} />
+
+  <main id="main">
+    {
+      rendered.map(({ data, Content }) => (
+        <Section id={data.id} title={data.title} lead={data.lead}>
+          <Content />
+        </Section>
+      ))
+    }
+  </main>
+
+  <footer class="site-footer">
+    <p>© {new Date().getFullYear()} Elco Klingen. Built lean.</p>
+  </footer>
+
+  <script>
+    import { initGL } from '../gl'
+    initGL()
+  </script>
+</Base>

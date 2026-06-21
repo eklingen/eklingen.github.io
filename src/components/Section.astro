@@ -1,0 +1,23 @@
+---
+const { id, title, lead } = Astro.props as {
+  id: string
+  title: string
+  lead?: string
+}
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} data-gl>{title}</h2>
+
+  {
+    lead && (
+      <p class="lead" data-gl>
+        {lead}
+      </p>
+    )
+  }
+
+  <div class="prose">
+    <slot />
+  </div>
+</section>
